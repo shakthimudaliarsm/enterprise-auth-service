@@ -20,9 +20,9 @@ public class AuthController {
 	@Autowired
 	private AuthService authService;
 	
-	@GetMapping("register")
+	/*@GetMapping("register")
 	public RequestEntity<AuthResponse> register(@RequestBody RegisterRequest request) {
 		return ResponseEntity.ok(AuthService.register(request));
 		
-	}
+	}*/
 }
