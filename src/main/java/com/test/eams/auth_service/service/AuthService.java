@@ -4,13 +4,10 @@ import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
 
 import com.test.eams.auth_service.dto.request.RegisterRequest;
+import com.test.eams.auth_service.dto.response.AuthResponse;
 
-@Service
-public class AuthService {
 
-	public static @Nullable Object register(RegisterRequest request) {
-		
-		return null;
-	}
-
+public interface AuthService {
+	
+	AuthResponse register(RegisterRequest request);
 }

@@ -1,5 +1,12 @@
 package com.test.eams.auth_service.dto.response;
 
-public class AuthResponse {
+import lombok.Builder;
+import lombok.Data;
 
+@Data
+@Builder
+public class AuthResponse {
+	private Long userId;
+	private String email;
+	private String message;
 }

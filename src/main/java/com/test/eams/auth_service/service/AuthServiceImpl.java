@@ -1,0 +1,44 @@
+package com.test.eams.auth_service.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import com.test.eams.auth_service.dto.request.RegisterRequest;
+import com.test.eams.auth_service.dto.response.AuthResponse;
+import com.test.eams.auth_service.entity.Role;
+import com.test.eams.auth_service.entity.User;
+import com.test.eams.auth_service.exception.UserAlreadyExistsException;
+import com.test.eams.auth_service.repository.UserRepository;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class AuthServiceImpl implements AuthService{
+
+	
+	private final UserRepository  userRepository;
+	
+	private final PasswordEncoder passwordEncoder;
+	
+	@Override
+	public AuthResponse register(RegisterRequest request) {
+		if(userRepository.existsByEmail(request.getEmail())){
+			throw new UserAlreadyExistsException("User Already Exists with Same Email "+request.getEmail());
+		}
+		
+		User user = User.builder()
+				.firstName(request.getFirstName())
+				.lastName(request.getLastName())
+				.email(request.getEmail())
+				.password(passwordEncoder.encode(request.getPassword()))
+				.role(Role.USER)
+				.build();
+		User savedUser = userRepository.save(user);
+		
+		return AuthResponse.builder().email(savedUser.getEmail()).userId(savedUser.getId())
+				.message("User Created Successfully").build();
+	}
+
+}
