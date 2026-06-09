@@ -4,11 +4,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.test.eams.auth_service.dto.request.LoginRequest;
 import com.test.eams.auth_service.dto.request.RegisterRequest;
 import com.test.eams.auth_service.dto.response.AuthResponse;
 import com.test.eams.auth_service.entity.Role;
 import com.test.eams.auth_service.entity.User;
+import com.test.eams.auth_service.exception.InvalidCredentialsException;
 import com.test.eams.auth_service.exception.UserAlreadyExistsException;
+import com.test.eams.auth_service.exception.UserNotFoundException;
 import com.test.eams.auth_service.repository.UserRepository;
 
 import lombok.RequiredArgsConstructor;
@@ -39,6 +42,18 @@ public class AuthServiceImpl implements AuthService{
 		
 		return AuthResponse.builder().email(savedUser.getEmail()).userId(savedUser.getId())
 				.message("User Created Successfully").build();
+	}
+
+	@Override
+	public AuthResponse login(LoginRequest request) {
+		User user = userRepository.findByEmail(request.getEmail()).
+				orElseThrow(() -> new UserNotFoundException("Invalid Email or Password"));
+		
+		boolean isValid = passwordEncoder.matches(request.getPassword(), user.getPassword());
+		if(!isValid){
+			throw new InvalidCredentialsException("Invalid Credentials. Please try again");
+		}
+		return AuthResponse.builder().email(request.getEmail()).message("Login Successful").build();
 	}
 
 }
