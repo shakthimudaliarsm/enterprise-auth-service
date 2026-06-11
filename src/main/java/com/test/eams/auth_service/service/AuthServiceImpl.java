@@ -25,6 +25,9 @@ public class AuthServiceImpl implements AuthService{
 	
 	private final PasswordEncoder passwordEncoder;
 	
+	@Autowired
+	private JWTService JWTService;
+	
 	@Override
 	public AuthResponse register(RegisterRequest request) {
 		if(userRepository.existsByEmail(request.getEmail())){
@@ -36,7 +39,7 @@ public class AuthServiceImpl implements AuthService{
 				.lastName(request.getLastName())
 				.email(request.getEmail())
 				.password(passwordEncoder.encode(request.getPassword()))
-				.role(Role.USER)
+				.role(Role.EMPLOYEE)
 				.build();
 		User savedUser = userRepository.save(user);
 		
@@ -53,7 +56,13 @@ public class AuthServiceImpl implements AuthService{
 		if(!isValid){
 			throw new InvalidCredentialsException("Invalid Credentials. Please try again");
 		}
-		return AuthResponse.builder().email(request.getEmail()).message("Login Successful").build();
+		String token = JWTService.generateToken(request.getEmail(), user.getRole());
+		
+		return AuthResponse.builder().email(request.getEmail()).message("Login Successful").token(token).build();
 	}
+	
+	
+	
+	
 
 }

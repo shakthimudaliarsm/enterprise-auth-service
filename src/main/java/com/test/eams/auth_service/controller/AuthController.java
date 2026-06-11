@@ -35,4 +35,9 @@ public class AuthController {
 	public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest loginRequest) {
 		return ResponseEntity.status(HttpStatus.OK).body(authService.login(loginRequest));
 	}
+	
+	@GetMapping("/test")
+	public String test() {
+		return "JWT Testing";
+	}
 }
