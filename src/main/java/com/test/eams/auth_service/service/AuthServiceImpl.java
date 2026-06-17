@@ -39,7 +39,7 @@ public class AuthServiceImpl implements AuthService{
 				.lastName(request.getLastName())
 				.email(request.getEmail())
 				.password(passwordEncoder.encode(request.getPassword()))
-				.role(Role.EMPLOYEE)
+				.role(Role.USER)
 				.build();
 		User savedUser = userRepository.save(user);
 		
